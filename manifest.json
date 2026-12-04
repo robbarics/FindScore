@@ -1,0 +1,7 @@
+{
+  "name": "FindScore Deployment Test",
+  "short_name": "Deployment Test",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone"
+}

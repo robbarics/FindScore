@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-deployment-version="v1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<title>FindScore Deployment Test</title>
+<style>
+body { font: 17px system-ui, sans-serif; margin: 18px; }
+button, input { font: inherit; margin: 6px 0; }
+#results button { display: block; }
+img { display: block; width: min(100%, 350px); height: auto; }
+</style>
+<h1>FindScore Deployment Test</h1>
+<section id="deployment" hidden>
+  <p id="build"></p>
+  <button id="check-update">Check for app update</button>
+  <button id="reload-build">Reload app</button>
+  <p id="update-status" role="status"></p>
+</section>
+<p id="shell"></p>
+<p id="summary"></p>
+<label>Mac catalog package <input id="package" type="file"></label>
+<div id="abort-option"><label><input id="abort" type="checkbox"> Rollback test: abort after writing</label></div>
+<button id="reset" hidden disabled>Reset Recovery Test</button>
+<p id="stage" role="status" hidden></p>
+<p id="selection"></p>
+<button id="apply" disabled>Import package</button>
+<p id="status" role="status"></p>
+<label>Search imported catalog <input id="search" type="search"></label>
+<div id="results"></div>
+<p id="preview-status"></p>
+<div id="preview"></div>
+<script type="module" src="import-v1.js"></script>
+</html>
