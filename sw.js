@@ -1,4 +1,4 @@
-const BUILD = 'v3';
+const BUILD = 'v4';
 const CACHE = 'findscore-pages-shell-' + BUILD;
 const scope = new URL(self.registration.scope);
 const index = new URL('index.html', scope);

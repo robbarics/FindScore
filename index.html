@@ -1,42 +1,64 @@
 <!doctype html>
-<html lang="en" data-deployment-version="v3">
+<html lang="en" data-deployment-version="v4">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.json">
 <title>FindScore Deployment Test</title>
 <style>
-body { font: 17px system-ui, sans-serif; margin: 18px; }
-button, input { font: inherit; margin: 6px 0; }
-#results button { display: block; }
-img { display: block; width: min(100%, 350px); height: auto; }
+:root { color-scheme: light; background: #f4f5fa; color: #182142; }
+body { font: 17px/1.5 system-ui, sans-serif; max-width: 38rem; margin: 0 auto; padding: 16px 16px 32px; }
+[hidden] { display: none !important; }
+h1 { font-size: 1.6rem; margin: 0; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 4px 0 12px; }
+p { margin: 8px 0; }
+main { margin-top: 16px; background: white; border: 1px solid #dce0ed; border-radius: 16px; padding: 16px; }
+#count, #shell, #build { font-size: .88rem; color: #425178; }
+#filename { font-family: ui-monospace, monospace; font-size: .91rem; overflow-wrap: anywhere; }
+#expected { background: #eef2fa; border-radius: 8px; padding: 10px 12px; }
+button, .file-button, #link a { box-sizing: border-box; display: block; width: 100%; min-height: 48px;
+  font: inherit; font-weight: 650; text-align: center; padding: 10px 12px; margin: 12px 0;
+  border: 1px solid #293e83; border-radius: 9px; background: #293e83; color: white; cursor: pointer; }
+button.secondary { background: white; color: #293e83; }
+button:disabled { opacity: .55; cursor: wait; }
+:focus-visible, .file-picker:focus-within { outline: 3px solid #a2571f; outline-offset: 3px; }
+.file-picker { position: relative; }
+.file-picker input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+#selected { overflow-wrap: anywhere; }
+#result[data-kind="pass"] { color: #14603b; }
+#result[data-kind="fail"] { color: #9a2136; }
+#result { font-weight: 650; }
+#preview { display: block; width: min(100%, 280px); height: auto; margin: 12px auto; }
+textarea { box-sizing: border-box; width: 100%; min-height: 14em; font: 14px/1.4 ui-monospace, monospace; }
 </style>
-<h1>FindScore Deployment Test</h1>
-<section id="deployment" hidden>
-  <p id="build"></p>
-  <button id="check-update">Check for app update</button>
-  <button id="reload-build">Reload app</button>
-  <p id="update-status" role="status"></p>
-</section>
-<p id="shell"></p>
-<p id="summary"></p>
-<section id="closeout" hidden>
-  <p id="storage"></p>
-  <label><input id="hold" type="checkbox"> Stage this import for an interruption test</label>
-  <div><label>Private app-link test file <input id="link-file" type="file"></label></div>
-  <p id="native-link"></p>
-</section>
-<label>Mac catalog package <input id="package" type="file"></label>
-<div id="abort-option"><label><input id="abort" type="checkbox"> Rollback test: abort after writing</label></div>
-<button id="reset" hidden disabled>Reset Recovery Test</button>
-<p id="stage" role="status" hidden></p>
-<p id="selection"></p>
-<button id="apply" disabled>Import package</button>
-<p id="status" role="status"></p>
-<label>Search imported catalog <input id="search" type="search"></label>
-<div id="results"></div>
-<p id="search-time"></p>
-<p id="preview-status"></p>
-<div id="preview"></div>
-<script type="module" src="import-v3.js"></script>
+</head>
+<body>
+<header>
+  <h1>FindScore Deployment Test</h1>
+  <p id="build">App version: v4</p>
+  <p id="shell" role="status">Checking offline shell…</p>
+</header>
+<main>
+  <p id="count"></p>
+  <h2 id="title" tabindex="-1">Preparing the test</h2>
+  <p id="instruction"></p>
+  <p id="filename" hidden></p>
+  <p id="expected" hidden></p>
+  <div id="file-group" class="file-picker" hidden>
+    <label id="file-label" class="file-button" for="test-file"></label>
+    <input type="file" id="test-file" aria-describedby="instruction filename">
+  </div>
+  <p id="selected" hidden></p>
+  <p id="result" role="status" aria-live="polite"></p>
+  <img id="preview" alt="Stored synthetic test preview" hidden>
+  <div id="link" hidden></div>
+  <button id="action" hidden></button>
+  <button id="secondary" class="secondary" hidden></button>
+  <label id="report-label" hidden>Test report
+    <textarea id="report" readonly></textarea>
+  </label>
+</main>
+<script type="module" src="import-v4.js"></script>
+</body>
 </html>
