@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-deployment-version="v2">
+<html lang="en" data-deployment-version="v3">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,6 +20,12 @@ img { display: block; width: min(100%, 350px); height: auto; }
 </section>
 <p id="shell"></p>
 <p id="summary"></p>
+<section id="closeout" hidden>
+  <p id="storage"></p>
+  <label><input id="hold" type="checkbox"> Stage this import for an interruption test</label>
+  <div><label>Private app-link test file <input id="link-file" type="file"></label></div>
+  <p id="native-link"></p>
+</section>
 <label>Mac catalog package <input id="package" type="file"></label>
 <div id="abort-option"><label><input id="abort" type="checkbox"> Rollback test: abort after writing</label></div>
 <button id="reset" hidden disabled>Reset Recovery Test</button>
@@ -29,7 +35,8 @@ img { display: block; width: min(100%, 350px); height: auto; }
 <p id="status" role="status"></p>
 <label>Search imported catalog <input id="search" type="search"></label>
 <div id="results"></div>
+<p id="search-time"></p>
 <p id="preview-status"></p>
 <div id="preview"></div>
-<script type="module" src="import-v2.js"></script>
+<script type="module" src="import-v3.js"></script>
 </html>
